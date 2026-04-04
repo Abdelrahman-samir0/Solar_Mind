@@ -297,13 +297,13 @@ void moveNema17(bool up)
   if (nemaBusy) return;
   nemaBusy = true;
 
-  IrReceiver.stop();              // وقف IR
+  IrReceiver.stop();              
 
-  digitalWrite(NEMA17_ENA, LOW);  // فعّل الدرايفر
-  delayMicroseconds(100);           // ⭐ استقرار ENA
+  digitalWrite(NEMA17_ENA, LOW); 
+  delayMicroseconds(100);          
 
-  digitalWrite(NEMA17_DIR, up);   // حدّد الاتجاه
-  delayMicroseconds(100);          // ⭐ استقرار DIR (مهم جدًا)
+  digitalWrite(NEMA17_DIR, up);
+  delayMicroseconds(100);          
 
   while (true) 
   {
@@ -316,9 +316,8 @@ void moveNema17(bool up)
     delayMicroseconds(800);
   }
 
-  digitalWrite(NEMA17_ENA, HIGH); // عطّل الدرايفر
-
-  IrReceiver.start();             // رجّع IR
+  digitalWrite(NEMA17_ENA, HIGH); 
+  IrReceiver.start();            
   nemaBusy = false;
 }
 
